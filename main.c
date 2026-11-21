@@ -1,10 +1,12 @@
 #include <stdio.h>
+#include <string.h>
 
 int main (void) {
 
   char fname[] = "hello-world.txt";
-  char fpathname[] = "./hello-world.txt";
-  char *fmode = "w+";
+  char fpathname[sizeof fname + 2] = "./";
+  strcat(fpathname, fname);
+  char fmode[] = "w+";
   char message[] = "Hello, World!";
   int msglen = sizeof message;
 
@@ -37,7 +39,7 @@ int main (void) {
   }
 
   if ( remove(fpathname) ) {
-    printf("File removal failed. \n");
+    printf("File removal failed.\n");
     return 1;
   }
 
