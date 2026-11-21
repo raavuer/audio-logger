@@ -4,7 +4,7 @@
 int main (void) {
 
   char fname[] = "hello-world.txt";
-  char fpathname[sizeof fname + 2] = "./";
+  char fpathname[sizeof fname + 2] = "./"; // Pathname follows filename
   strcat(fpathname, fname);
   char fmode[] = "w+";
   char message[] = "Hello, World!";
@@ -12,10 +12,9 @@ int main (void) {
 
   FILE* file_s;
 
-
   file_s = fopen(fname, fmode);
   if (file_s == NULL) {
-    printf("File open failed\n");
+    printf("File open failed\n"); // Needs better error handling?
     return 1;
   }
   
