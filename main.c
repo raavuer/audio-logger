@@ -6,41 +6,29 @@ int main (void) {
   char fname[] = "hello-world.txt";
   char fpathname[sizeof fname + 2] = "./"; // Pathname follows filename
   strcat(fpathname, fname);
-  char fmode[] = "w+"; // Both read and write (must rewind)
+  char fmode[] = "w+";
   char message[] = "Hello, World!";
   int msglen = sizeof message;
 
-  FILE *file_s;
+  FILE *file_s = NULL;
 
+  // Write to file (overwrites if exists)
   file_s = fopen(fname, fmode);
-  if (file_s == NULL) {
-    printf("File open failed\n"); // Needs better error handling?
-    return 1;
-  }
-  
-  if ( fprintf(file_s, message) < 0 ) {
-    printf("File print failed.\n");
-    return 1;
-  }
+  if (file_s == NULL) {perror("fopen() failed"); return 1;}
+  int printedChars = fprintf(file_s, message);
+  if ( printedChars < 0 ) {perror("fprintf() failed"); return 1;}
 
+  // Read file
   rewind(file_s);
-
   char response[msglen];
   if ( fgets(response, msglen, file_s) == NULL ) {
-    printf("File read failed.\n");
-    return 1;
+    perror("fgets() failed"); return 1;
   }
   printf("%s\n", response);
 
-  if ( fclose(file_s) ) {
-    printf("File close failed.\n");
-    return 1;
-  }
-
-  if ( remove(fpathname) ) {
-    printf("File removal failed.\n");
-    return 1;
-  }
+  // Close and delete file
+  if ( fclose(file_s) ) {perror("fclose() failed"); return 1;}
+  if ( remove(fpathname) ) {perror("remove() failed"); return 1;}
 
   return 0;
 }
