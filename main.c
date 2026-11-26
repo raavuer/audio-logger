@@ -30,5 +30,17 @@ int main (void) {
   if ( fclose(file_s) ) { perror("fclose() failed"); return 1; }
   if ( remove(fpathname) ) { perror("remove() failed"); return 1; }
 
+
+  FILE *audioFile = fopen("audio.mp3", "rb");
+  FILE *copiedAudio = fopen("audio-copy.mp3", "wb");
+
+  int audio;
+  while ((audio = fgetc(audioFile)) != EOF) {
+    fputc(audio, copiedAudio);
+  }
+  fclose(audioFile);
+  fclose(copiedAudio);
+
+
   return 0;
 }
