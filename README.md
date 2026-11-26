@@ -1,15 +1,11 @@
 # Audio Logger
 
----
-
 ## Build Steps (for now...)
 
 1. Clone this repo
 2. CD into the repo dir
 3. run gcc -g main.c
 4. (Bonus run step) ./a.out
-
----
 
 ## Dev Logs(?)
 
@@ -23,8 +19,6 @@
 
 ## File Size
 Assuming you air/record at 96kbps, one day of audio will be approximately 1GB of data, and one week will be approximately 7.26GB. I might consider adding a compression algorithm or technique to shrink this more, but 1GB seems fine for a whole day's recording (My math might be wrong). 
-
----
 
 ## Credit
 [DevDocs](https://devdocs.io/ "DevDocs") for most of my documentation (real W here).
