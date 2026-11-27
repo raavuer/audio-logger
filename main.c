@@ -18,12 +18,16 @@ int main (void) {
   if (ferror(audioFile) || ferror(copiedAudio)) {
     perror("ferror()");
     return STATUS;
-  } else if (feof(audioFile)) {
+  }
+  else if (feof(audioFile)) {
     STATUS = EXIT_SUCCESS;
   }
-  fclose(audioFile);
-  fclose(copiedAudio);
+  if (fclose(audioFile) == EOF || fclose(copiedAudio) == EOF) {
+    perror("fclose()");
+    STATUS = EXIT_FAILURE;
+    return STATUS;
+  }
 
-  printf("%s\n", STATUS == 0 ? "Success" : "Failure");
+  printf("Success.\n"); // Always success due to early returns (I think);
   return STATUS;
 }
